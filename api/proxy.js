@@ -1,7 +1,8 @@
 module.exports = async function handler(req, res) {
   const url = new URL(req.url, "http://localhost");
-  const targetPath = url.searchParams.get("__p") || "";
+  const targetPath = url.searchParams.get("__p") || url.pathname;
   url.searchParams.delete("__p");
+  url.searchParams.delete("path");
   const qs = url.searchParams.toString();
 
   let base = null;
