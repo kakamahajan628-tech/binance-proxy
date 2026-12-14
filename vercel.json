@@ -1,0 +1,7 @@
+{
+  "regions": ["sin1"],
+  "rewrites": [
+    { "source": "/fapi/:path*", "destination": "/api/proxy?__p=/fapi/:path*" },
+    { "source": "/api/v3/:path*", "destination": "/api/proxy?__p=/api/v3/:path*" }
+  ]
+}
