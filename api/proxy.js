@@ -5,6 +5,17 @@ module.exports = async function handler(req, res) {
   url.searchParams.delete("path");
   const qs = url.searchParams.toString();
 
+  if (targetPath === "/keepalive") {
+    try {
+      const r = await fetch("https://dayrsicoinglass.onrender.com/health", {
+        headers: { "User-Agent": "Mozilla/5.0" }
+      });
+      return res.status(r.status).send(r.ok ? "OK" : "ERR");
+    } catch (err) {
+      return res.status(502).send("ERR");
+    }
+  }
+
   let base = null;
   if (targetPath.startsWith("/fapi/")) base = "https://fapi.binance.com";
   else if (targetPath.startsWith("/api/v3/")) base = "https://data-api.binance.vision";
