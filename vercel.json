@@ -1,6 +1,6 @@
 {
   "regions": ["sin1"],
   "rewrites": [
-    { "source": "/((?:fapi|api/v3|keepalive)/?.*)", "destination": "/api/proxy?__p=/$1" }
+    { "source": "/((?:fapi|api/v3|v5|keepalive)/?.*)", "destination": "/api/proxy?__p=/$1" }
   ]
 }
