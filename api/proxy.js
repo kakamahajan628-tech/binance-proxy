@@ -7,7 +7,7 @@ module.exports = async function handler(req, res) {
 
   if (targetPath === "/keepalive") {
     try {
-      const r = await fetch("https://dayrsicoinglass-96hw.onrender.com/health", {
+      const r = await fetch("https://dayrsicoinglass-pea5.onrender.com/health", {
         headers: { "User-Agent": "Mozilla/5.0" }
       });
       return res.status(r.status).send(r.ok ? "OK" : "ERR");
@@ -19,6 +19,7 @@ module.exports = async function handler(req, res) {
   let base = null;
   if (targetPath.startsWith("/fapi/")) base = "https://fapi.binance.com";
   else if (targetPath.startsWith("/api/v3/")) base = "https://data-api.binance.vision";
+  else if (targetPath.startsWith("/v5/")) base = "https://api.bybit.com";
 
   if (!base) {
     return res.status(200).send("OK");
@@ -27,7 +28,7 @@ module.exports = async function handler(req, res) {
   try {
     const upstream = await fetch(base + targetPath + (qs ? "?" + qs : ""), {
       headers: {
-        "User-Agent": "CryptoWatchlist/1.0",
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
         "Accept": "application/json"
       }
     });
