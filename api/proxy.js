@@ -7,7 +7,7 @@ module.exports = async function handler(req, res) {
 
   if (targetPath === "/keepalive") {
     try {
-      const r = await fetch("https://dayrsicoinglass.onrender.com/health", {
+      const r = await fetch("https://dayrsicoinglass-96hw.onrender.com/health", {
         headers: { "User-Agent": "Mozilla/5.0" }
       });
       return res.status(r.status).send(r.ok ? "OK" : "ERR");
